@@ -1,0 +1,17 @@
+{
+  "name": "hacklab-login-osint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini hacklab con login y pistas OSINT en la web (sin BD)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.9",
+    "express": "^4.19.2",
+    "express-session": "^1.17.3"
+  }
+}

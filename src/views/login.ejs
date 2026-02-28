@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hacklab: Inicio de sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/css/styles.css" rel="stylesheet" />
+  </head>
+  <body class="bg-dark text-light">
+    <main class="card shadow-lg p-5 login-card">
+      <div class="d-flex align-items-center justify-content-center mb-4 gap-2">
+        <i class="bi bi-shield-lock-fill" style="font-size: 1.5rem; color: #00ff41;"></i>
+        <h1 class="h4 m-0 fw-bold matrix-text">Login Instituto Nasif</h1>
+      </div>
+      <% if (message) { %>
+        <div class="alert alert-warning">
+          <%= message %>
+          <br><small style="opacity: 0.8;">💡 <strong>Consejo:</strong> Escribe <code>getpassword()</code> en la consola del navegador</small>
+        </div>
+      <% } %>
+      <form method="post" action="/login" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label class="form-label matrix-text">Usuario</label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent text-secondary"><i class="bi bi-person"></i></span>
+            <input name="username" class="form-control" placeholder="pista: está en esta web…" required />
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label matrix-text">Contraseña</label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent text-secondary"><i class="bi bi-key"></i></span>
+            <input id="password" name="password" type="password" class="form-control" placeholder="busca bien…" required />
+            <button class="btn btn-outline-secondary" type="button" id="togglePwd" title="Mostrar/ocultar"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-primary w-100 py-3" type="submit">
+          <i class="bi bi-arrow-right-circle me-2"></i>Entrar al sistema
+        </button>
+      </form>
+
+      <!--
+        Tal vez el archivo /robots.txt tenga algo que decir.
+        Y a veces los desarrolladores dejan mensajes en /base/nasif/humans.txt 👀
+        (¿Base64?)🧐 
+      -->
+      <div class="mt-4 mb-0 text-center small text-secondary">
+        <div class="separator my-3">💡 Consejo</div>
+        <div style="line-height: 1.5;">
+          ¡Explora el <strong>código fuente</strong> y los <strong>ficheros públicos</strong>!<br>
+          <span style="opacity: 0.7;">Los desarrolladores a veces dejan pistas ocultas...</span>
+        </div>
+      </div>
+    </main>
+    <footer class="text-center mt-3 brand-badge">&copy; Instituto Nasif 2025</footer>
+
+    <script>
+      // Toggle visibilidad de contraseña
+      document.addEventListener('DOMContentLoaded', () => {
+        const pwd = document.getElementById('password');
+        const toggle = document.getElementById('togglePwd');
+        const icon = toggle.querySelector('i');
+        toggle.addEventListener('click', () => {
+          const isPwd = pwd.type === 'password';
+          pwd.type = isPwd ? 'text' : 'password';
+          icon.classList.toggle('bi-eye');
+          icon.classList.toggle('bi-eye-slash');
+        });
+      });
+
+      // Solo mantener el toggle de contraseña
+    </script>
+    <script>
+      // Quick setup
+      window.getpassword=()=>{console.clear();console.log('%c🔐 ACCESO ESPECIAL DETECTADO','color: #00ff41; font-size: 16px; font-weight: bold;');console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━','color: #00ff41;');console.log('%cSistema de recuperación de contraseñas activado...','color: #ffffff;');console.log('%c[ADVERTENCIA] Esta función es solo para administradores','color: #ff6b6b;');setTimeout(()=>{console.log('%c⚠️  CONTRASEÑA TEMPORAL GENERADA:','color: #ffd93d; font-weight: bold;');console.log('%c   Usuario: admin','color: #00ff41; font-family: monospace; font-size: 14px;');console.log('%c   Password: admin123!','color: #00ff41; font-family: monospace; font-size: 14px;');console.log('%c','color: #ffffff;');console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━','color: #00ff41;')},1500);return 'Generando contraseña temporal...'};window.hack=()=>{console.log('%c🚫 Acceso denegado. Nice try! 😏','color: #ff6b6b; font-size: 14px;');return false};window.help=()=>{console.log('%c📖 Comandos disponibles:','color: #00ff41; font-weight: bold;');console.log('%c   getpassword() - Obtener contraseña temporal','color: #ffffff;');console.log('%c   hack() - Intentar hack del sistema','color: #ffffff;');console.log('%c   help() - Mostrar esta ayuda','color: #ffffff;');console.log('%c💡 Pista: La verdad está en los archivos públicos...','color: #9ca3af; font-style: italic;');return 'Usa getpassword() si estás perdido'};
+    </script>
+    <script src="/js/analytics.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+  <!--
+    urlcGFzc3dvcmQ6IHRoZXJlaXNub3Nwb29uIQ==
+  -->
+</html>

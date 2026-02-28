@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin
+Disallow: /beta
+
+# Pista: el usuario está en /humans.txt
+# Pista 2: la contraseña podría estar codificada en el HTML del login
